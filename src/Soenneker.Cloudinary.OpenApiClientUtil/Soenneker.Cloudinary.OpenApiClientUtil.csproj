@@ -46,6 +46,6 @@
     <ItemGroup>
         <PackageReference Include="Soenneker.Kiota.GenericAuthenticationProvider" Version="11.0.66" />
         <PackageReference Include="Soenneker.Cloudinary.HttpClients" Version="11.0.214" />
-        <PackageReference Include="Soenneker.Cloudinary.OpenApiClient" Version="11.0.96" />
+        <PackageReference Include="Soenneker.Cloudinary.OpenApiClient" Version="11.0.97" />
     </ItemGroup>
 </Project>

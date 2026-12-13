@@ -21,13 +21,14 @@ public sealed class CloudinaryOpenApiClientUtil : ICloudinaryOpenApiClientUtil
 
     public CloudinaryOpenApiClientUtil(ICloudinaryOpenApiHttpClient httpClientUtil, IConfiguration configuration)
     {
-        _client = new AsyncSingleton<CloudinaryOpenApiClient>(async token =>
+        _client = new AsyncSingleton<CloudinaryOpenApiClient>((httpClientUtil, configuration), static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
+            var (clientProvider, config) = ((ICloudinaryOpenApiHttpClient, IConfiguration))state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var apiKey = configuration.GetStringStrict("Cloudinary:ApiKey");
-            string authHeaderName = configuration["Cloudinary:AuthHeaderName"] ?? "Authorization";
-            string authHeaderValueTemplate = configuration["Cloudinary:AuthHeaderValueTemplate"] ?? "Bearer {token}";
+            var apiKey = config.GetStringStrict("Cloudinary:ApiKey");
+            string authHeaderName = config["Cloudinary:AuthHeaderName"] ?? "Authorization";
+            string authHeaderValueTemplate = config["Cloudinary:AuthHeaderValueTemplate"] ?? "Bearer {token}";
             string authHeaderValue = authHeaderValueTemplate.Replace("{token}", apiKey, StringComparison.Ordinal);
 
             var requestAdapter = new HttpClientRequestAdapter(

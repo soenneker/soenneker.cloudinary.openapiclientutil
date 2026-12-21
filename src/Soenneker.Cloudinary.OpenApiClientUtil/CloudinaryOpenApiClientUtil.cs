@@ -28,8 +28,8 @@ public sealed class CloudinaryOpenApiClientUtil : ICloudinaryOpenApiClientUtil
 
             var apiKey = config.GetStringStrict("Cloudinary:ApiKey");
             string authHeaderName = config["Cloudinary:AuthHeaderName"] ?? "Authorization";
-            string authHeaderValueTemplate = config["Cloudinary:AuthHeaderValueTemplate"] ?? "Bearer {token}";
-            string authHeaderValue = authHeaderValueTemplate.Replace("{token}", apiKey, StringComparison.Ordinal);
+            string? template = config["Cloudinary:AuthHeaderValueTemplate"];
+            string authHeaderValue = template is null ? "Bearer " + apiKey : template.Replace("{token}", apiKey, StringComparison.Ordinal);
 
             var requestAdapter = new HttpClientRequestAdapter(
                 new GenericAuthenticationProvider(headerName: authHeaderName, headerValue: authHeaderValue),
